@@ -88,7 +88,11 @@ def main():
             int(round(np.nanmax(bot71) * 10)) if bot71 is not None and used71 == used else None,
             int(round(dkm[k])), k,
         ])
+    # 0.5 degree land mask for the map, rows north to south, "1" = land.
+    a2 = alt.reshape(360, 2, 720, 2)
+    landmask = (np.nanmax(a2, axis=(1, 3)) > 0)[::-1]
     out = {
+        "land05": "".join("1" if v else "0" for v in landmask.ravel()),
         "fields": ["lat", "lon", "depth_m", "woa_level_m", "bottom_t_x10_by_month_1991_2020",
                    "sst_max_x10_1991_2020", "sst_min_x10_1991_2020", "bottom_max_x10_1971_2000", "landing_km", "landing_idx"],
         "landings": lp_names,
