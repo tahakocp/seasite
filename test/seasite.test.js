@@ -72,10 +72,10 @@ test("water at depth never qualifies less area than surface water", () => {
 
 test("known deployments land on shallow shelf cells near a landing", () => {
   for (const s of SITES) {
-    const c = siteCell(cells, s, nearest);
+    const c = siteCell(cells, s);
     assert.ok(Math.abs(c.lat - s.lat) < 0.5 && Math.abs(c.lon - s.lon) < 0.5, s.name);
     assert.ok(c.landingKm < 60, s.name);
   }
-  const orkney = siteCell(cells, SITES[0], nearest);
+  const orkney = siteCell(cells, SITES[0]);
   assert.ok(evaluate(orkney, { cls: "W17" }).worst < 14);
 });

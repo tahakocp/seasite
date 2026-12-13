@@ -49,7 +49,7 @@ function line(c, e) {
 
 if (o.at || o.sites) {
   const list = o.sites
-    ? SITES.map((s) => ({ name: s.name, cell: siteCell(cells, s, nearest) }))
+    ? SITES.map((s) => ({ name: s.name, cell: siteCell(cells, s) }))
     : [{ name: `${o.at[0]},${o.at[1]}`, cell: nearest(cells, o.at[0], o.at[1]) }];
   const rows = list.map(({ name, cell }) => ({ name, cell, ...evaluate(cell, { ...o, depthMin: 0, depthMax: 1e9, landingKm: 1e9 }) }));
   if (o.json) console.log(JSON.stringify(rows, null, 1));

@@ -19,9 +19,16 @@ export const SITES = [
   },
 ];
 
-// Nearest cell whose depth is within `tol` metres of the site depth.
-export function siteCell(cells, site, nearest, tol = 15) {
-  const pool = cells.filter((c) => Math.abs(c.depth - site.depth) <= tol &&
-    Math.abs(c.lat - site.lat) < 2 && Math.abs(c.lon - site.lon) < 2);
-  return nearest(pool.length ? pool : cells, site.lat, site.lon);
+// Cell that best matches a site: distance in km plus 0.5 km per metre of
+// depth mismatch, searched within 1 degree.
+export function siteCell(cells, site) {
+  let best = null, bd = Infinity;
+  const cl = Math.cos((site.lat * Math.PI) / 180);
+  for (const c of cells) {
+    if (Math.abs(c.lat - site.lat) > 1 || Math.abs(c.lon - site.lon) > 1) continue;
+    const km = 111.32 * Math.hypot(c.lat - site.lat, (c.lon - site.lon) * cl);
+    const d = km + 0.5 * Math.abs(c.depth - site.depth);
+    if (d < bd) { bd = d; best = c; }
+  }
+  return best;
 }
