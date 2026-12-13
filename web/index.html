@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>seasite: where seawater can cool a data center</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>seasite</h1>
+  <p>Seabed cells (0.25&deg;) where the warmest month of water at pod depth still meets a liquid cooling class, within reach of a cable landing. Click the map.</p>
+</header>
+<main>
+  <section class="controls">
+    <label>Cooling class
+      <select id="cls">
+        <option>W17</option><option>W27</option><option selected>W32</option><option>W40</option><option>W45</option>
+      </select>
+    </label>
+    <label>Approach <output id="approachV"></output> K
+      <input id="approach" type="range" min="1" max="10" step="0.5" value="4">
+    </label>
+    <label>Depth min <output id="dminV"></output> m
+      <input id="dmin" type="range" min="5" max="500" step="5" value="10">
+    </label>
+    <label>Depth max <output id="dmaxV"></output> m
+      <input id="dmax" type="range" min="5" max="500" step="5" value="200">
+    </label>
+    <label>Cable landing within <output id="landV"></output> km
+      <input id="land" type="range" min="10" max="500" step="10" value="100">
+    </label>
+    <label class="row"><input id="surface" type="checkbox"> size with surface water (SST) instead</label>
+    <p id="stats"></p>
+  </section>
+  <section class="map">
+    <canvas id="map" width="1440" height="720"></canvas>
+    <div class="legend"><span>0 K</span><i></i><span>20+ K headroom</span><b></b><span>fails</span><u></u><span>known pods</span></div>
+  </section>
+  <section class="side">
+    <div id="detail"><p>Click a cell for its monthly profile.</p></div>
+    <h2>Best cells</h2>
+    <ol id="top"></ol>
+  </section>
+</main>
+<footer>
+  Water temperature: NOAA World Ocean Atlas 2023 (1991-2020 and 1971-2000, 1&deg;). Depth: ETOPO1. Cable landings: TeleGeography.
+  Model and limits: <a href="https://github.com/tahakocp/seasite">github.com/tahakocp/seasite</a>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
